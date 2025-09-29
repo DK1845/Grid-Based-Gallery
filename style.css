@@ -1,0 +1,81 @@
+body {
+    font-family: sans-serif;
+    margin: 0;
+    padding: 2rem;
+    background-color: #f4f4f9;
+    color: #333;
+    text-align: center;
+}
+
+h1 {
+    color: #2c3e50;
+    margin-bottom: 2rem;
+}
+
+
+/* Gallery container and item styling */
+
+.gallery-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    /* Using inline-block requires text-align to center the items */
+    text-align: justify;
+    font-size: 0;
+    /* Removes space between inline-block elements */
+}
+
+.gallery-item {
+    display: inline-block;
+    box-sizing: border-box;
+    width: 100%;
+    /* Default to 100% width for mobile (one column) */
+    padding: 10px;
+    vertical-align: top;
+    /* Aligns the items at the top */
+}
+
+.gallery-item img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+}
+
+.gallery-item img:hover {
+    transform: scale(1.03);
+}
+
+
+/* --- Media Queries for Responsive Layouts --- */
+
+
+/* Medium screens (e.g., tablets) - 2 columns */
+
+@media (min-width: 600px) {
+    .gallery-item {
+        width: 50%;
+        /* 2 items per row */
+    }
+}
+
+
+/* Large screens (e.g., desktops) - 3 columns */
+
+@media (min-width: 900px) {
+    .gallery-item {
+        width: 33.33%;
+        /* 3 items per row */
+    }
+}
+
+
+/* Justify hack to make the last row align properly with justify */
+
+.gallery-container:after {
+    content: '';
+    width: 100%;
+    display: inline-block;
+    visibility: hidden;
+}
